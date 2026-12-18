@@ -1,30 +1,28 @@
 import { Metadata } from "next";
 
 type Props = {
-  params: Promise<{ productId: string }>;
+  params: Promise<{ ProductId: string }>;
 }
 
-export const generateMetadata= async ({
+export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
-  const id = (await params).productId;
-  const title = await new Promise((resolve) => {
-    setTImeout(() =>  {
+  const id = (await params).ProductId;
+  const title = await new Promise<string>((resolve) => {
+    setTimeout(() => {
       resolve(`iphone ${id}`);
     }, 100);
-  })
+  });
   return {
-    title: `Product ${id}`,
+    title: `Product ${title}`,
   };
 };
 
 export default async function ProductDetails({
   params,
-}: {
-  params: Promise<{ productId: string }>;
-}) {
-  const { productId } = await params;
+}: Props) {
+  const { ProductId } = await params;
 
-  return <h1>Details about product {productId}</h1>;
+  return <h1>Details about product {ProductId}</h1>;
 }
 
