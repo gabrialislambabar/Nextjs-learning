@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <header className="border-b">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
             header
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <footer className="border-t">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-sm text-neutral-500">
-            <p>&copy; {new Date().getFullYear()} Brand. All rights reserved.</p>
+            <p> Brand. All rights reserved.</p>
           </div>
         </footer>
       </body>
