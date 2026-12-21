@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import "./styles.css";
 
 const navLinks = [
@@ -15,9 +16,13 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const [input, setInput] = useState("")
   const pathname = usePathname();
   return (
     <div>
+      <div>
+      <input value={input} onChange={(e) => setInput(e.target.value)}/>
+      </div>
       {navLinks.map((link) => {
         const isActive =
           pathname === link.href ||
