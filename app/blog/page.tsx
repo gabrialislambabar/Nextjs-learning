@@ -7,7 +7,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+
+  await new Promise(resolve => {
+    setTimeout(() => {
+      resolve("intentional delay");
+    }, 2000)
+  })
   return (
     <main className="min-h-screen bg-[#F8F6EE] text-[#123C2A]">
       {/* Header */}
