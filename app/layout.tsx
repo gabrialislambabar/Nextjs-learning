@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ErrorWrapper } from "./error-wrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
 
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <ErrorWrapper>{children}</ErrorWrapper>
+        </main>
 
         <footer className="border-t">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-sm text-neutral-500">
